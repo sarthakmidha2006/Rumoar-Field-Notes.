@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUMOAR — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#EAE5DB;color:#191512;font-family:"Inter",system-ui,sans-serif;line-height:1.55;font-feature-settings:"kern","liga","calt";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  img{display:block;max-width:100%}
+  ::selection{background:#8A3B25;color:#EAE5DB}
+  a{color:#8A3B25;text-decoration:none}
+  a:hover{color:#191512}
+  @keyframes rise{from{opacity:0;transform:translateY(var(--rise-y,20px))}to{opacity:1;transform:none}}
+  @keyframes riseSlow{from{opacity:0;transform:translateY(calc(var(--rise-y,20px) * 1.8))}to{opacity:1;transform:none}}
+  @keyframes wipe{from{clip-path:inset(0 0 var(--wipe,100%) 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes par{from{transform:scale(var(--pz,1.14)) translateY(calc(-1 * var(--par-y,3.2%)))}to{transform:scale(var(--pz,1.14)) translateY(var(--par-y,3.2%))}}
+  @keyframes parIn{from{transform:scale(calc(var(--pz,1.14) * 1.06))}to{transform:scale(var(--pz,1.14))}}
+  @keyframes drawIn{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @supports not (animation-timeline: view()){
+    [data-anim]{animation-duration:.9s;animation-timeline:auto}
+    [data-anim="par"]{animation:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    [data-anim]{animation:none !important;opacity:1 !important;transform:none !important;clip-path:none !important}
+  }
+</style>
+</helmet>
+
+<div style="--grade:saturate(.9) contrast(1.04); --rise-y:20px; --wipe:100%; --par-y:3.2%; --pz:1.14; --plate:88svh; background:#EAE5DB;overflow-x:clip">
+<div style="{{ themeVars }}">
+
+<!-- ══════════ HERO — the bench establishes the world ══════════ -->
+<section data-screen-label="Hero" style="position:relative;min-height:100svh;background:#17130F;color:#EAE5DB;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));direction:rtl;overflow:hidden">
+
+  <div style="direction:ltr;position:relative;min-height:56svh;overflow:hidden">
+    <img src="images/img-bench-tools.jpg" alt="A leatherworker's bench: pricking irons, edge bevellers, hammer, skiving knife and a finished card holder laid out on a cutting mat" data-anim="par" style="width:100%;height:100%;object-fit:cover;object-position:56% 46%;filter:var(--grade);animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%">
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,#17130F 0%,rgba(23,19,15,.86) 10%,rgba(23,19,15,.42) 30%,rgba(23,19,15,.06) 58%,rgba(23,19,15,.34) 100%);pointer-events:none"></div>
+    <div style="position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to top,rgba(23,19,15,.72),transparent);pointer-events:none"></div>
+  </div>
+
+  <div style="direction:ltr;position:relative;z-index:3;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3rem,7vh,6rem);padding:clamp(1.5rem,3.4vw,2.6rem) 0 clamp(1.8rem,4vw,3rem) clamp(1.4rem,6vw,6.5rem);overflow:visible">
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding-right:clamp(1.4rem,4vw,3rem)">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.46em;font-size:.78rem">RUMOAR</span>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.18em;color:#A49C8D;text-transform:uppercase">Before the first drop</span>
+    </div>
+
+    <div style="position:relative">
+      <h1 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(3.4rem,11vw,10rem);line-height:.84;letter-spacing:-.03em;margin:0;white-space:nowrap">
+        <span data-anim="rise" style="display:block;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 14%">Field</span>
+        <span data-anim="rise" style="display:block;font-style:italic;font-weight:300;transform-origin:left;margin-left:clamp(0px,13vw,15rem);text-shadow:0 2px 40px rgba(23,19,15,.55);animation:riseSlow 1.3s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 18%">Notes.</span>
+      </h1>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:clamp(1.4rem,3vh,2.2rem);padding-right:clamp(1.4rem,4vw,3rem)">
+      <p style="font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.15rem,1.9vw,1.6rem);line-height:1.4;color:#C8C0B1;max-width:27rem;margin:0;text-wrap:pretty">Working pages from the person who has to build the objects, not the ones who get to admire them.</p>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;border-top:1px solid #332B22;padding-top:1.1rem">
+        <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.09em;color:#8B8377;max-width:24rem;line-height:1.7">An application to the founding table, written as the first entry in a notebook I intend to keep for ten years.</p>
+        <p style="margin:0;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.09em;color:#8B8377;white-space:nowrap">© 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div>
+<!-- sticky index rail, only after the hero -->
+<header style="position:sticky;top:0;z-index:30;border-bottom:1px solid #D3CBBC;background:color-mix(in srgb,#EAE5DB 90%,transparent);backdrop-filter:saturate(1.05) blur(9px);-webkit-backdrop-filter:saturate(1.05) blur(9px)">
+  <div style="max-width:82rem;margin:0 auto;padding:1.05rem clamp(1.4rem,6vw,6.5rem);display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem">
+    <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;letter-spacing:.46em;font-size:.74rem">RUMOAR</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.16em;color:#918B7E;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Before the first drop</span>
+  </div>
+</header>
+
+<!-- ══════════ FIRST PRINCIPLES — silence, no image ══════════ -->
+<section data-screen-label="First principles" style="padding:clamp(7rem,20vh,15rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div data-anim="rise" style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:clamp(3rem,8vh,5.5rem);animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 20%">First Principles</div>
+    <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2rem,5.4vw,4.4rem);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:20ch;text-wrap:balance;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 24%">A man used to buy things to <span style="color:#8A3B25">own</span> them.<br>Now he buys them to <span style="color:#8A3B25">mean</span> something.</p>
+    <p data-anim="rise" style="font-size:clamp(1.02rem,1.5vw,1.18rem);color:#544E46;max-width:38rem;margin:clamp(2.6rem,6vh,4rem) 0 0 auto;line-height:1.68;text-wrap:pretty;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 30%">Chains, rings, a fragrance he repeats until people associate it with him. The spend has moved from the wardrobe to the things carried on the body every day. That is not a trend to ride. It is the ground the whole company stands on.</p>
+  </div>
+</section>
+
+<!-- ══════════ THE PREMISE — essay with a bleeding stitch sliver ══════════ -->
+<section data-screen-label="The premise" style="border-top:1px solid #D3CBBC;display:flex;align-items:stretch;gap:clamp(1.2rem,4vw,4.5rem)">
+  <figure data-anim="wipe" style="flex:0 0 auto;width:max(0px,min(13rem,50vw - 25rem));margin:0;overflow:hidden;position:relative;background:#E3DDD1;animation:wipe 1.4s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 18%">
+    <img src="images/img-cut-thread.jpg" alt="Detail of a saddle-stitched leather edge, waxed thread visible along the fold" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 66%;transform:scale(1.9);filter:var(--grade)">
+  </figure>
+  <div style="flex:1 1 auto;min-width:0;max-width:82rem;margin:0 auto;padding:clamp(6rem,16vh,13rem) clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,5.5rem)">
+    <div style="flex:0 1 16rem">
+      <div style="position:sticky;top:6rem">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25">The Premise</div>
+        <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.015em;margin:.9rem 0 0;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Great objects exist. A grammar doesn't.</h2>
+      </div>
+    </div>
+    <div style="flex:1 1 26rem;max-width:37rem">
+      <p data-anim="rise" style="font-size:1.32rem;line-height:1.54;color:#191512;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Walk any Indian market and you can already buy a good wallet, a good chain, a good pair of frames. What you cannot buy is a good wallet, chain and frame that were clearly made by the same mind. Each one shouts in a different accent.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 26%">The gap is not another product. It is a <strong style="font-weight:600;color:#191512">grammar</strong> — a set of rules an object obeys whether it is leather, metal, or glass, so that five unrelated things read as one hand. Get the rules right once and the range writes itself. Get them wrong and you are just a store.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 8% cover 30%">So this notebook is not about a hero product. It is about the rules. The first object exists to prove the rules are real, and to make sure they survive the one test that matters — a factory floor, a cost sheet, and ten years of use.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ THE GRAMMAR — dense type, no image ══════════ -->
+<section data-screen-label="The grammar" style="border-top:1px solid #D3CBBC;padding:clamp(6rem,16vh,13rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:clamp(2.5rem,6vh,4rem)">The Grammar</div>
+    <div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.6rem 0;border-top:1px solid #D3CBBC;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.18">One line carries the object</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Every silhouette resolves to a single continuous structural line. On the sling it is the strap seam that becomes the spine of the body. If a second line competes with it, one of them is wrong.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.6rem 0;border-top:1px solid #D3CBBC;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.18">One asymmetry, on purpose</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Each object breaks its own symmetry exactly once — an offset closure, a pocket shifted 6mm off centre. One gesture reads as intent. Two read as a mistake. Zero reads as a template.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.6rem 0;border-top:1px solid #D3CBBC;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.18">Closures are felt, not seen</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Magnets and folded edges before studs and zips wherever the object allows it. A closure should make a weight, not a noise. Hardware stays matte so it disappears into the material instead of announcing a price.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.6rem 0;border-top:1px solid #D3CBBC;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.18">The material is chosen for year three</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Not how it photographs in the studio — how it looks after a monsoon, a back pocket, a thousand openings. If a material only looks good new, it fails the rule and never enters the line.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.6rem 0;border-top:1px solid #D3CBBC;border-bottom:1px solid #D3CBBC;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.18">Recognisable with the logo removed</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Cover the mark and a stranger should still place the object as ours by form alone. If they can't, branding was doing work the design should have done.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FULL-BLEED DARK PLATE — the rules, enforced ══════════ -->
+<section data-screen-label="Bridge plate" style="position:relative;height:var(--plate);min-height:30rem;background:#0F0C09;overflow:hidden;display:flex;align-items:flex-end">
+  <img src="images/img-grain-macro.jpg" alt="A wall of finished leather goods and hand tools lit from behind in a dark workshop" data-anim="par" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:var(--grade) brightness(.94);animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%">
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(15,12,9,.92) 0%,rgba(15,12,9,.35) 42%,rgba(15,12,9,.55) 100%)"></div>
+  <div style="position:relative;z-index:2;width:100%;max-width:82rem;margin:0 auto;padding:clamp(2.5rem,7vh,5rem) clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:2rem">
+    <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.7rem,4.2vw,3.4rem);line-height:1.1;letter-spacing:-.018em;color:#EAE5DB;margin:0;max-width:19ch;text-wrap:balance;animation:rise 1.2s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 30% cover 62%">Rules you can't enforce on a factory floor are just a mood board.</p>
+    <div style="max-width:22rem">
+      <p style="color:#B7AEA0;font-size:.95rem;line-height:1.6;margin:0;text-wrap:pretty">Everything above has to become a number a workshop can cut to. The next pages are that translation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ THE FIRST SAMPLE — drawing meets object ══════════ -->
+<section data-screen-label="The first sample" style="padding:clamp(6rem,16vh,13rem) 0 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:clamp(1.6rem,4vh,2.6rem)">The First Sample</div>
+    <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4.6vw,3.2rem);line-height:1.08;letter-spacing:-.018em;margin:0 0 clamp(3rem,8vh,5rem);max-width:24ch;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">OFFSET 01 — the card sling, taken apart until every millimetre has a reason.</h2>
+
+    <!-- overlapping spread: the object, and the drawing of it -->
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start">
+      <figure data-anim="wipe" style="flex:1 1 20rem;max-width:30rem;margin:0;position:relative;z-index:1;animation:wipe 1.4s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 24%">
+        <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#E3DDD1;border:1px solid #D3CBBC">
+          <img src="images/img-cut-thread.jpg" alt="The finished card sling in tan full-grain leather, saddle-stitched, resting on a workbench beside waxed thread and a pricking iron" data-anim="parIn" style="width:100%;height:100%;object-fit:cover;object-position:50% 46%;filter:var(--grade);animation:parIn linear both;animation-timeline:view();animation-range:entry 0% cover 70%;--pz:1.02">
+        </div>
+      </figure>
+
+      <div data-anim="rise" style="flex:1 1 21rem;max-width:32rem;position:relative;z-index:2;margin-left:calc(-1 * clamp(0rem,7vw - 2.4rem,5rem));margin-top:clamp(2rem,9vw,7rem);background:#17130F;border:1px solid #332B22;padding:1.9rem 1.7rem 2.2rem;box-shadow:0 24px 60px -30px rgba(23,19,15,.55);animation:rise 1.2s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 30%">
+        <span style="position:absolute;top:1.15rem;left:1.7rem;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.16em;color:#A49C8D;text-transform:uppercase">OFFSET 01 — card sling</span>
+        <svg viewBox="0 0 250 320" fill="none" stroke="#D8D0C0" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" style="width:100%;height:auto;display:block">
+          <defs>
+            <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+              <path d="M10 0 H0 V10" fill="none" stroke="#241D16" stroke-width="0.35"></path>
+            </pattern>
+            <marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0.6 0.8 L3.4 3 L0.6 5.2" fill="none" stroke="#C6653F" stroke-width="0.7"></path>
+            </marker>
+            <marker id="ar2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M5.4 0.8 L2.6 3 L5.4 5.2" fill="none" stroke="#C6653F" stroke-width="0.7"></path>
+            </marker>
+          </defs>
+          <rect x="34" y="46" width="182" height="248" fill="url(#grid)" stroke="none"></rect>
+          <line x1="125" y1="46" x2="125" y2="294" stroke="#3A2E24" stroke-width="0.5" stroke-dasharray="1 2.5"></line>
+          <rect x="57" y="86" width="136" height="176" rx="11"></rect>
+          <path d="M125 50 L125 262" stroke="#C6653F" stroke-width="1.1"></path>
+          <path d="M125 50 q35 -15 35 27"></path>
+          <path d="M125 50 q-35 -15 -35 27"></path>
+          <path d="M79 86 q52 -22 100 2" stroke-dasharray="2.4 3"></path>
+          <circle cx="125" cy="166" r="5.2"></circle>
+          <circle cx="125" cy="166" r="1.5" fill="#7C7566" stroke="none"></circle>
+          <rect x="64" y="93" width="122" height="162" rx="8" stroke="#8A6B54" stroke-width="0.55" stroke-dasharray="1.3 2"></rect>
+          <line x1="57" y1="34" x2="193" y2="34" stroke="#C6653F" stroke-width="0.5" marker-start="url(#ar)" marker-end="url(#ar2)"></line>
+          <line x1="57" y1="30" x2="57" y2="88" stroke="#5A4636" stroke-width="0.4"></line>
+          <line x1="193" y1="30" x2="193" y2="88" stroke="#5A4636" stroke-width="0.4"></line>
+          <text x="112" y="30" text-anchor="middle" fill="#C6653F" font-family="IBM Plex Mono, monospace" font-size="5.4">74</text>
+          <line x1="216" y1="86" x2="216" y2="262" stroke="#C6653F" stroke-width="0.5" marker-start="url(#ar)" marker-end="url(#ar2)"></line>
+          <line x1="191" y1="86" x2="220" y2="86" stroke="#5A4636" stroke-width="0.4"></line>
+          <line x1="191" y1="262" x2="220" y2="262" stroke="#5A4636" stroke-width="0.4"></line>
+          <text x="216" y="176" text-anchor="middle" fill="#C6653F" font-family="IBM Plex Mono, monospace" font-size="5.4" transform="rotate(90 216 176)">108</text>
+          <line x1="125" y1="72" x2="150" y2="72" stroke="#5A4636" stroke-width="0.4"></line>
+          <text x="152" y="74" fill="#C6653F" font-family="IBM Plex Mono, monospace" font-size="5.4">offset 6</text>
+          <line x1="125" y1="166" x2="150" y2="166" stroke="#5A4636" stroke-width="0.4"></line>
+          <text x="152" y="168" fill="#7C7566" font-family="IBM Plex Mono, monospace" font-size="5">recessed magnet</text>
+          <text x="64" y="282" fill="#7C7566" font-family="IBM Plex Mono, monospace" font-size="5">saddle stitch · 4mm inset · 7 SPI</text>
+          <text x="64" y="291" fill="#7C7566" font-family="IBM Plex Mono, monospace" font-size="5">closed 10mm · 4 cards + folded notes</text>
+          <text x="192" y="60" fill="#7C7566" font-family="IBM Plex Mono, monospace" font-size="5" text-anchor="end">mm</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- the ledger -->
+    <div style="margin-top:clamp(3.5rem,9vh,6rem);display:flex;flex-wrap:wrap;gap:0 clamp(2rem,5vw,5rem)">
+      <div style="flex:1 1 22rem">
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Size</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">74 × 108 × 10 mm.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Sized to a front trouser pocket, not a jacket. A man stops moving it between coats and it becomes the thing he reaches for first — which is where a brand is actually built.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Line</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Strap seam runs unbroken into the body.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">One line from loop to base. It is structural, not drawn on — the seam is doing the carrying.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Offset</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Card mouth shifted 6 mm right.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Enough that the thumb finds it without looking. The asymmetry is ergonomics first, signature second.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Closure</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Single recessed magnet. No snap, no zip.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">A press-stud is a part that breaks and a sound in a quiet room. The magnet gives a weight, not a click, and there is nothing on the face to wear out.</span></div></div>
+      </div>
+      <div style="flex:1 1 22rem">
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Material</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">1.4 mm full-grain, one folded panel.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">One piece, not four glued layers. Fewer seams to fail, and an edge honest enough to finish without paint.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Edge</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Slit, sanded, burnished. No edge paint.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Paint chips and shows a raw grey core in a season. A burnished edge darkens with the body of the leather instead of flaking off it.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Stitch</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Saddle stitch, 4 mm inset, 7 SPI, waxed linen.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Two needles, one seam. If a stitch is cut it holds where a machine lock-stitch would run. Hand-slit pricking, because the angle is the difference between five years and fifteen.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Hardware</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Solid matte brass. Never plated.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Plating wears to grey at the exact point a thumb lands most. Solid brass ages with the leather instead of against it.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.34rem 2.2rem;padding:1.5rem 0;border-top:1px solid #D3CBBC;border-bottom:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 8rem;font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.14em;color:#918B7E;text-transform:uppercase;padding-top:.32rem">Repair</div><div style="flex:1 1 14rem;color:#221e1a;font-size:1.02rem;line-height:1.56"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500">Re-stitchable by hand. Magnet swappable.</b><span style="display:block;color:#544E46;font-size:.95rem;margin-top:.3rem;line-height:1.6;text-wrap:pretty">Nothing is glued shut. The one wearing part — the magnet — lifts out and replaces without cutting the seam. An object you can fix is an object you keep.</span></div></div>
+      </div>
+    </div>
+
+    <p data-anim="rise" style="margin:clamp(2.5rem,6vh,4rem) 0 clamp(4rem,10vh,7rem) auto;font-family:'IBM Plex Mono',monospace;color:#544E46;font-size:.8rem;letter-spacing:.04em;max-width:34rem;line-height:1.85;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 24%">Nine decisions. None visible across a room. All of them in the hand by the third day — which is the only place this object is ever judged.</p>
+  </div>
+
+  <!-- full-bleed macro: the seam itself -->
+  <figure data-anim="wipe" style="margin:0;position:relative;width:100%;aspect-ratio:24/9;min-height:14rem;max-height:34rem;overflow:hidden;background:#E3DDD1;animation:wipe 1.5s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 22%">
+    <img src="images/img-cut-thread.jpg" alt="Macro of the saddle-stitched edge: waxed linen thread laid at a slant through hand-slit holes" data-anim="par" style="width:100%;height:100%;object-fit:cover;object-position:62% 74%;filter:var(--grade);--pz:2.5;animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%">
+  </figure>
+</section>
+
+<!-- ══════════ MATERIALS ══════════ -->
+<section data-screen-label="Materials" style="padding:clamp(6rem,16vh,13rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem clamp(2rem,6vw,6rem);margin-bottom:clamp(3rem,8vh,5rem)">
+      <div style="flex:1 1 22rem;max-width:34rem">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:1.6rem">Materials</div>
+        <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.8rem,4.4vw,3rem);line-height:1.12;margin:0;max-width:20ch;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">We would rather name a material than flatter it.</h2>
+      </div>
+      <figure data-anim="wipe" style="flex:1 1 18rem;max-width:26rem;margin:0;animation:wipe 1.3s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 20%">
+        <div style="position:relative;aspect-ratio:3/2;overflow:hidden;background:#E3DDD1;border:1px solid #D3CBBC">
+          <img src="images/img-cut-thread.jpg" alt="Macro of unsanded full-grain leather, the pores and slight scarring visible in raking daylight" style="width:100%;height:100%;object-fit:cover;object-position:44% 34%;transform:scale(3.1);filter:var(--grade) saturate(.96)">
+        </div>
+      </figure>
+    </div>
+
+    <div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.4rem 0;border-top:1px solid #D3CBBC;animation:rise .95s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.2">Full-grain, veg-tanned<span style="display:block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;color:#918B7E;letter-spacing:.14em;text-transform:uppercase;margin-top:.5rem">Kanpur / Ranipet clusters</span></div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">Bark-tanned, not chrome. Slower, and it smells of the process. It carries the scar the animal already had and darkens where a thumb rests. We source from tanneries we can drive to — the supply chain is close enough to inspect, not just trust.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.4rem 0;border-top:1px solid #D3CBBC;animation:rise .95s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.2">Matte brass &amp; nylon</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">For the objects leather can't do alone — bags, straps, the drop hardware. Ballistic nylon where weight matters, brass where wear does. Both age visibly, which is the point. Nothing here is trying to stay new.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.4rem 0;border-top:1px solid #D3CBBC;animation:rise .95s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.2">Cactus, only where it wins</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">One material, one object, when a plant genuinely outperforms a hide — not to wear the word <em>green</em> across the whole house. If a card on the box would have to lie, the material doesn't ship.</div>
+      </div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.6rem 3.5rem;padding:2.4rem 0;border-top:1px solid #D3CBBC;border-bottom:1px solid #D3CBBC;animation:rise .95s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 18%">
+        <div style="flex:0 1 19rem;display:flex;gap:1.4rem;align-items:baseline">
+          <div style="font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:400;line-height:1.2">What we won't do</div>
+        </div>
+        <div style="flex:1 1 26rem;max-width:35rem;color:#25211c;font-size:1.06rem;line-height:1.64;text-wrap:pretty">We will not call plastic a leaf. If a part is petroleum it says so on the card in the box. The most sustainable object we can make is the one built well enough that no one needs the next one — which is a manufacturing decision long before it is a marketing one.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ QUIET DARK SPREAD — type only ══════════ -->
+<section data-screen-label="Quiet confidence" style="background:#17130F;color:#EAE5DB;padding:clamp(8rem,24vh,17rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2rem,5.2vw,4.15rem);line-height:1.08;letter-spacing:-.018em;margin:0;max-width:20ch;text-wrap:balance;animation:rise 1.2s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 30%">Quiet confidence is not a mood.<br>It is a hundred parts that refused to shout.</p>
+  </div>
+</section>
+
+<!-- ══════════ THE RANGE — the flat-lay as the argument ══════════ -->
+<section data-screen-label="The range" style="padding:0 0 clamp(6rem,16vh,13rem)">
+  <figure data-anim="wipe" style="margin:0 0 clamp(3.5rem,9vh,6rem);position:relative;width:100%;aspect-ratio:21/8;min-height:15rem;max-height:36rem;overflow:hidden;background:#E3DDD1;animation:wipe 1.5s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 20%">
+    <img src="images/img-bench-tools.jpg" alt="Overhead view of the full toolset and a finished card holder arranged on a gridded cutting mat with a steel rule" data-anim="par" style="width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:var(--grade);--pz:1.1;animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%">
+  </figure>
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:1.6rem">The Range</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem clamp(2rem,6vw,6rem);align-items:flex-end">
+      <h2 data-anim="rise" style="flex:1 1 22rem;font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.018em;margin:0;max-width:20ch;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">One grammar. Many objects. Built in the order they can be built well.</h2>
+      <p data-anim="rise" style="flex:1 1 20rem;max-width:34rem;color:#544E46;font-size:1.06rem;line-height:1.66;margin:0;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 26%">The full world is leather, bags, fragrance, jewellery, eyewear, footwear. We do not launch it at once. We earn each object with the one before it — the sling teaches us edges before the bag asks us to scale them.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1px;background:#C6BDAC;border:1px solid #C6BDAC;margin-top:clamp(3rem,7vh,4.5rem)">
+      <div style="background:#17130F;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#1D1813">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#C6653F;letter-spacing:.16em;text-transform:uppercase">Now · Drop 01</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem;color:#EAE5DB">Small leather</h3><p style="font-size:.93rem;color:#A49C8D;line-height:1.58;margin:0;text-wrap:pretty">Sling, card holder, belt. Where the grammar is cheapest to prove and hardest to fake.</p></div>
+      </div>
+      <div style="background:#EAE5DB;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#E3DDD1">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#918B7E;letter-spacing:.16em;text-transform:uppercase">Next · Drop 02</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem">Bags</h3><p style="font-size:.93rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">Crossbody, then tote. The same edge and closure logic, scaled. Only once the small goods reorder.</p></div>
+      </div>
+      <div style="background:#EAE5DB;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#E3DDD1">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#918B7E;letter-spacing:.16em;text-transform:uppercase">Next · Drop 02</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem">Jewellery</h3><p style="font-size:.93rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">Rings, a single chain. The matte-hardware rule already written; the metal vocabulary already ours.</p></div>
+      </div>
+      <div style="background:#EAE5DB;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#E3DDD1">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#918B7E;letter-spacing:.16em;text-transform:uppercase">Later · Drop 03</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem">Fragrance</h3><p style="font-size:.93rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">One scent, repeated. The grammar becomes a bottle and a weight in the hand. Identity you can't see.</p></div>
+      </div>
+      <div style="background:#EAE5DB;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#E3DDD1">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#918B7E;letter-spacing:.16em;text-transform:uppercase">Later · Drop 03</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem">Eyewear</h3><p style="font-size:.93rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">Acetate read through the same line and asymmetry. Frames as carry, not fashion.</p></div>
+      </div>
+      <div style="background:#EAE5DB;padding:2.3rem 1.8rem;min-height:13rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;transition:background .45s cubic-bezier(.22,.61,.36,1)" style-hover="background:#E3DDD1">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;color:#918B7E;letter-spacing:.16em;text-transform:uppercase">Held</div>
+        <div><h3 style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:1.5rem;margin:0 0 .5rem">Footwear</h3><p style="font-size:.93rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">Deliberately last. The hardest to make well, the easiest to make badly. It waits until we've earned it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPANSION ══════════ -->
+<section data-screen-label="Expansion" style="border-top:1px solid #D3CBBC;padding:clamp(6rem,16vh,13rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,5.5rem)">
+    <div style="flex:0 1 16rem">
+      <div style="position:sticky;top:6rem">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25">Expansion</div>
+        <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.015em;margin:.9rem 0 0;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">The object stays. The season changes around it.</h2>
+      </div>
+    </div>
+    <div style="flex:1 1 26rem;max-width:37rem">
+      <p data-anim="rise" style="font-size:1.32rem;line-height:1.54;color:#191512;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Most brands grow by replacing what you bought. That is the model we refuse. An object we sold in Drop 01 should be better, not obsolete, by Drop 04.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 26%">Growth comes from what attaches to it — <strong style="font-weight:600;color:#191512">a new strap, an organiser, a swappable magnet, a limited hardware run</strong>. The sling you own in year one takes a different strap in year three and reads as current without being thrown away. A drop refreshes the thing you already own instead of retiring it.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 8% cover 30%">This is also why repairability is a rule, not a service. A range built on longevity can't sell disposable parts. Every drop has to make the thing you already own worth keeping longer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY RUMOAR — the pocket object, off-grid ══════════ -->
+<section data-screen-label="Why RUMOAR" style="border-top:1px solid #D3CBBC;display:flex;align-items:stretch;gap:clamp(1.2rem,4vw,4rem)">
+  <div style="flex:1 1 auto;min-width:0;max-width:82rem;margin:0 auto;padding:clamp(6rem,16vh,13rem) clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,5.5rem)">
+    <div style="flex:0 1 16rem">
+      <div style="position:sticky;top:6rem">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25">Why RUMOAR</div>
+        <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.015em;margin:.9rem 0 0;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Carry, not luggage.</h2>
+      </div>
+    </div>
+    <div style="flex:1 1 24rem;max-width:35rem">
+      <p data-anim="rise" style="font-size:1.32rem;line-height:1.54;color:#191512;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Most good bag brands are built around travel — the trip, the terminal, the weekend away. Their objects are excellent, and they are excellent at a thing that happens a few times a year.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0 0 clamp(2rem,5vh,3rem);text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 26%">RUMOAR is built around the days in between. The object a man touches on an ordinary Tuesday, not the one he packs for the airport. That is a different design problem: smaller, closer to the body, judged by habit rather than by a journey. We would rather own the pocket than the suitcase.</p>
+      <figure data-anim="wipe" style="margin:0;max-width:22rem;animation:wipe 1.3s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 20%">
+        <div style="position:relative;aspect-ratio:5/4;overflow:hidden;background:#E3DDD1;border:1px solid #D3CBBC">
+          <img src="images/img-bench-tools.jpg" alt="A single tan card holder among the tools, no bigger than a hand" style="width:100%;height:100%;object-fit:cover;object-position:52% 51%;transform:scale(2.6);filter:var(--grade)">
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SS27 ══════════ -->
+<section data-screen-label="SS27" style="border-top:1px solid #D3CBBC;padding:clamp(6rem,16vh,13rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:clamp(1.4rem,4vh,2.4rem)">SS27</div>
+    <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.08;letter-spacing:-.018em;margin:0 0 clamp(3rem,7vh,4.5rem);max-width:22ch;text-wrap:balance;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Five signals we already believed, now dated to a season.</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(2.5rem,5vw,5rem)">
+      <div style="flex:1 1 28rem">
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;padding:1.8rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:1 1 18rem;max-width:42rem"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.2rem;display:block;margin-bottom:.35rem">Utility goes quiet</b><span style="color:#25211c;font-size:1.02rem;line-height:1.6;text-wrap:pretty">Tactical detailing gives way to clean everyday function. Our whole case — carry over decoration — is this signal early.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;padding:1.8rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:1 1 18rem;max-width:42rem"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.2rem;display:block;margin-bottom:.35rem">Texture over colour</b><span style="color:#25211c;font-size:1.02rem;line-height:1.6;text-wrap:pretty">Suede, technical weave, tactile finish carry the depth a loud palette used to. The material rule already selects for exactly this.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;padding:1.8rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:1 1 18rem;max-width:42rem"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.2rem;display:block;margin-bottom:.35rem">Hardware as the identity</b><span style="color:#25211c;font-size:1.02rem;line-height:1.6;text-wrap:pretty">Metal becomes the recognisable detail without a logo. The same rule, in a different material.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;padding:1.8rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:1 1 18rem;max-width:42rem"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.2rem;display:block;margin-bottom:.35rem">Quiet luxury holds</b><span style="color:#25211c;font-size:1.02rem;line-height:1.6;text-wrap:pretty">Restraint outlasts the season. We are not chasing it; it is the only register we know how to make in.</span></div></div>
+        <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 2.2rem;padding:1.8rem 0;border-top:1px solid #D3CBBC;border-bottom:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:1 1 18rem;max-width:42rem"><b style="font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.2rem;display:block;margin-bottom:.35rem">Objects as personal code</b><span style="color:#25211c;font-size:1.02rem;line-height:1.6;text-wrap:pretty">Small things become the clearest signal of who a man is. The reason the ecosystem is worth building at all.</span></div></div>
+      </div>
+      <aside style="flex:0 1 14rem;align-self:flex-start;position:sticky;top:6rem;border-top:1px solid #D3CBBC;padding-top:1.4rem">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:#8A3B25;display:block;margin-bottom:1.1rem">Observed Across</span>
+        <ul style="list-style:none;margin:0 0 1.2rem;padding:0">
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">Lemaire</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">Auralee</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">Studio Nicholson</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">Our Legacy</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">OPUMO</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f;border-bottom:1px solid #D3CBBC">WGSN Accessories</li>
+          <li style="font-family:'Fraunces',Georgia,serif;font-size:1.05rem;padding:.34rem 0;color:#2a251f">Highsnobiety Design</li>
+        </ul>
+        <p style="font-size:.84rem;color:#544E46;line-height:1.58;margin:0;text-wrap:pretty">These references informed the direction rather than being copied.</p>
+      </aside>
+    </div>
+    <div style="margin-top:clamp(3rem,8vh,5rem)">
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 3rem;padding:2rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 9.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:#8A3B25;letter-spacing:.1em">DROP 01 — OFFSET</div><div style="flex:0 1 11rem;font-family:'Fraunces',Georgia,serif;font-size:1.3rem">Everyday carry</div><div style="flex:1 1 20rem;color:#544E46;font-size:1.02rem;line-height:1.6;max-width:33rem;text-wrap:pretty">Named for its rule, not its season. The asymmetry is in the name so the first object explains itself.</div></div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 3rem;padding:2rem 0;border-top:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 9.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:#8A3B25;letter-spacing:.1em">DROP 02 — SPINE</div><div style="flex:0 1 11rem;font-family:'Fraunces',Georgia,serif;font-size:1.3rem">Bags &amp; jewellery</div><div style="flex:1 1 20rem;color:#544E46;font-size:1.02rem;line-height:1.6;max-width:33rem;text-wrap:pretty">The continuous line, scaled up and cast in metal.</div></div>
+      <div data-anim="rise" style="display:flex;flex-wrap:wrap;gap:.5rem 3rem;padding:2rem 0;border-top:1px solid #D3CBBC;border-bottom:1px solid #D3CBBC;animation:rise .9s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 2% cover 16%"><div style="flex:0 0 9.5rem;font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:#8A3B25;letter-spacing:.1em">DROP 03 — FRAME</div><div style="flex:0 1 11rem;font-family:'Fraunces',Georgia,serif;font-size:1.3rem">Fragrance &amp; eyewear</div><div style="flex:1 1 20rem;color:#544E46;font-size:1.02rem;line-height:1.6;max-width:33rem;text-wrap:pretty">Identity you wear without showing.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PLAINLY ══════════ -->
+<section data-screen-label="Why it could fail" style="padding:clamp(6rem,16vh,13rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,5.5rem)">
+    <div style="flex:0 1 16rem">
+      <div style="position:sticky;top:6rem">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25">Plainly</div>
+        <h2 data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.015em;margin:.9rem 0 0;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">Reasons this doesn't work.</h2>
+      </div>
+    </div>
+    <div style="flex:1 1 26rem;max-width:37rem">
+      <p data-anim="rise" style="font-size:1.32rem;line-height:1.54;color:#191512;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 22%">The grammar might be too subtle to sell. A man who can't see the logo may not see the point, and teaching taste is slower and more expensive than buying reach.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 26%">An ecosystem is a promise to be good at leather <em>and</em> metal <em>and</em> glass <em>and</em> scent. Most brands that try are mediocre at all of it. Every new material is a new way to be found out.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0 0 1.5rem;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 8% cover 30%">Quality is one bad batch from collapse. A single edge that peels in a month gets written up by a stranger before the second drop ships. And a funded competitor can copy the object in a season and outspend the silence we're counting on.</p>
+      <p data-anim="rise" style="font-size:1.12rem;line-height:1.7;color:#25211c;margin:0;text-wrap:pretty;animation:rise 1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 10% cover 34%">These are real. I don't have a clean answer to them, and I distrust anyone who says they do this early.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ THE BET ══════════ -->
+<section data-screen-label="Why build it" style="border-top:1px solid #D3CBBC;padding:clamp(7rem,20vh,15rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem)">
+    <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2rem,5.2vw,4.15rem);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:20ch;text-wrap:balance;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 24%">The hard part is the grammar.<br>The grammar is also the only thing<br>a bigger budget <span style="color:#8A3B25">can't</span> buy.</p>
+    <p data-anim="rise" style="font-size:clamp(1.02rem,1.5vw,1.18rem);color:#544E46;max-width:38rem;margin:clamp(2.6rem,6vh,4rem) 0 0 auto;line-height:1.68;text-wrap:pretty;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 6% cover 30%">Reach is for sale. Reorders are for sale. A hand that makes five different objects read as one is not on any shelf. If we get the rules right, the range compounds — and no amount of spend shortcuts taste. That is the bet I want to make, knowing the odds above.</p>
+  </div>
+</section>
+
+<!-- ══════════ A NOTE — the father's wallet ══════════ -->
+<section data-screen-label="A note" style="border-top:1px solid #D3CBBC;padding:clamp(6rem,16vh,12rem) 0">
+  <div style="max-width:82rem;margin:0 auto;padding:0 clamp(1.4rem,6vw,6.5rem);display:flex;flex-wrap:wrap;align-items:flex-start;gap:clamp(2rem,5vw,5rem)">
+    <figure data-anim="wipe" style="flex:0 1 17rem;margin:clamp(1.5rem,5vw,4.5rem) 0 0;animation:wipe 1.4s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 0% cover 20%">
+      <div style="position:relative;aspect-ratio:4/5;overflow:hidden;background:#E3DDD1;border:1px solid #D3CBBC">
+        <img src="images/img-cut-thread.jpg" alt="A darkened, well-used leather edge worn smooth at the corner" style="width:100%;height:100%;object-fit:cover;object-position:8% 92%;transform:scale(2.2);filter:var(--grade) brightness(.94)">
+      </div>
+    </figure>
+    <div style="flex:1 1 24rem">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:.688rem;letter-spacing:.22em;text-transform:uppercase;color:#8A3B25;margin-bottom:clamp(1.6rem,4vh,2.6rem)">A note</div>
+      <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.34;max-width:26ch;margin:0;color:#191512;text-wrap:pretty;animation:rise 1.1s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 4% cover 24%">I still carry a wallet my father used before me. The leather has gone the colour of his thumb, and I can tell which corner he opened first. I don't want to make things people admire — I want to make the one they can't bring themselves to replace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLOSE — nearly dark ══════════ -->
+<section data-screen-label="Close" style="position:relative;min-height:min(92svh,52rem);background:#0C0A08;color:#EAE5DB;overflow:hidden;display:flex;align-items:flex-end">
+  <img src="images/img-grain-macro.jpg" alt="The bench in shadow after the light has gone, a single sample still on it" data-anim="par" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:12% 58%;filter:var(--grade) brightness(.62) contrast(1.08);--pz:1.28;animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%">
+  <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 20%,rgba(12,10,8,.1) 0%,rgba(12,10,8,.86) 68%),linear-gradient(to top,rgba(12,10,8,.95) 8%,rgba(12,10,8,.25) 60%)"></div>
+  <div style="position:relative;z-index:2;width:100%;max-width:82rem;margin:0 auto;padding:clamp(4rem,14vh,9rem) clamp(1.4rem,6vw,6.5rem)">
+    <p data-anim="rise" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(2.1rem,5.8vw,4.8rem);line-height:1.04;letter-spacing:-.022em;margin:0;max-width:17ch;text-wrap:balance;animation:rise 1.2s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 20% cover 55%">I'd rather hand you the sample<br>than the pitch for it.</p>
+    <div data-anim="rise" style="margin-top:clamp(2.5rem,7vh,4rem);font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;color:#A49C8D;line-height:1.95;max-width:34rem;padding-top:1.2rem;border-top:1px solid #332B22;animation:rise 1.2s cubic-bezier(.22,.61,.36,1) both;animation-timeline:view();animation-range:entry 26% cover 62%">
+      OFFSET 01 is on the bench.<br>When it's right it won't launch. It will be carried, and start to change colour, and that will be the review.
+    </div>
+  </div>
+</section>
+
+<footer style="background:#17130F;color:#EAE5DB;border-top:1px solid #332B22">
+  <div style="max-width:82rem;margin:0 auto;padding:clamp(3.5rem,8vh,5rem) clamp(1.4rem,6vw,6.5rem) clamp(4rem,10vh,6rem);display:flex;flex-wrap:wrap;gap:2.5rem clamp(2rem,6vw,5rem)">
+    <div style="flex:1 1 16rem">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.18em;color:#A49C8D;text-transform:uppercase;display:block;margin-bottom:.9rem">Field Notes</span>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">Field Notes — The Bench</p>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">Written before the first drop</p>
+      <p style="margin:.7rem 0 0;font-size:.92rem;color:#C6653F;font-family:'IBM Plex Mono',monospace;letter-spacing:.4em">RUMOAR</p>
+    </div>
+    <div style="flex:1 1 13rem">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.18em;color:#A49C8D;text-transform:uppercase;display:block;margin-bottom:.9rem">In these pages</span>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">First principles · The grammar</p>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">The first sample · Materials</p>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">The range · Expansion · SS27</p>
+      <p style="margin:.18rem 0;font-size:.92rem;color:#CFC7B7">Why it could fail · Why build it</p>
+    </div>
+  </div>
+</footer>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;grade&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Archive warm&quot;,&quot;Neutral&quot;,&quot;Deep shadow&quot;],&quot;default&quot;:&quot;Archive warm&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Art direction&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Cinematic&quot;,&quot;Restrained&quot;,&quot;Still&quot;],&quot;default&quot;:&quot;Cinematic&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Art direction&quot;},&quot;plateHeight&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:60,&quot;max&quot;:100,&quot;step&quot;:2,&quot;default&quot;:88,&quot;unit&quot;:&quot;svh&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Art direction&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const grade = {
+      "Archive warm": "saturate(.9) contrast(1.04)",
+      "Neutral": "saturate(1) contrast(1)",
+      "Deep shadow": "saturate(.78) contrast(1.14) brightness(.9)"
+    }[this.props.grade ?? "Archive warm"];
+    const motion = {
+      "Cinematic": { "--rise-y": "20px", "--wipe": "100%", "--par-y": "3.2%" },
+      "Restrained": { "--rise-y": "10px", "--wipe": "38%", "--par-y": "1.2%" },
+      "Still": { "--rise-y": "0px", "--wipe": "0%", "--par-y": "0%" }
+    }[this.props.motion ?? "Cinematic"];
+    return {
+      themeVars: {
+        "--grade": grade,
+        "--plate": (this.props.plateHeight ?? 88) + "svh",
+        ...motion
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
